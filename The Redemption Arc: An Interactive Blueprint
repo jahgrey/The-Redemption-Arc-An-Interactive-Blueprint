@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Chosen Palette: Warm Horizon -->
+    <!-- Application Structure Plan: The SPA is structured as a narrative journey following the three phases of the source document: Rebuilding, Foundation, and Blueprint. This vertical scrolling layout, guided by a fixed navigation, mirrors the user's own potential journey from a difficult past to a hopeful future. Key information, like the author's story and the 'Six Anchors', is presented in interactive cards and a central radar chart. This design breaks down dense text into digestible, explorable pieces, making the deeply personal content more accessible and encouraging user engagement over passive reading. -->
+    <!-- Visualization & Content Choices: Report Info: Author's personal story of overcoming the justice system. -> Goal: Make the story relatable and less overwhelming. -> Viz/Presentation: Interactive timeline with clickable cards for each stage. -> Interaction: User clicks a card ("The Fall," "The Turning Point") to reveal the text. -> Justification: Breaks a linear story into thematic, manageable chunks. | Report Info: The six fundamental anchors for building a new foundation. -> Goal: Visualize the interconnectedness and balance of these core principles. -> Viz/Presentation: Chart.js Radar Chart representing the six anchors. -> Interaction: The chart serves as a central visual hub, with detailed text for each anchor appearing when a corresponding card is clicked. -> Justification: The radar chart is an excellent metaphor for psychological balance and makes the framework memorable and easy to grasp. Chart.js on Canvas is used, adhering to requirements. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <title>The Redemption Arc: An Interactive Blueprint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #332E2B;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+        .anchor-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .anchor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .story-card {
+             transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-[#FDFBF8]/80 backdrop-blur-md sticky top-0 z-50 border-b border-[#EAE6E2]">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-[#A67B5B]">The Redemption Arc</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#phase1" class="nav-link text-gray-600 hover:text-[#A67B5B] border-b-2 border-transparent hover:border-[#A67B5B]">My Story</a>
+                <a href="#phase2" class="nav-link text-gray-600 hover:text-[#A67B5B] border-b-2 border-transparent hover:border-[#A67B5B]">The Foundation</a>
+                <a href="#phase3" class="nav-link text-gray-600 hover:text-[#A67B5B] border-b-2 border-transparent hover:border-[#A67B5B]">The Blueprint</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 md:py-20">
+
+        <!-- Hero Section -->
+        <section class="text-center mb-20 md:mb-32">
+            <h2 class="text-4xl md:text-6xl font-bold text-[#332E2B] leading-tight mb-4">Your Blueprint for a Second Chance</h2>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">A guide for those who've fallen short, and the path back to yourself. This is your roadmap to seeing yourself beyond your worst mistakes.</p>
+        </section>
+
+        <!-- Phase 1: From Rock Bottom to Rebuilding -->
+        <section id="phase1" class="mb-20 md:mb-32 scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-sm font-semibold text-[#A67B5B] uppercase tracking-wider">Phase 1</span>
+                <h3 class="text-3xl md:text-4xl font-bold mt-2">From Rock Bottom to Rebuilding</h3>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">This phase is about the beginning of the journey: acknowledging the hardship, facing reality with honesty, and discovering unconventional paths to healing when traditional resources feel out of reach.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div id="story-card-1" class="story-card bg-white p-6 rounded-lg border border-gray-200 cursor-pointer hover:border-[#A67B5B]">
+                    <h4 class="font-bold text-lg mb-2">My Story: The System</h4>
+                    <p class="text-sm text-gray-500">Click to read about navigating the criminal justice system and the heavy burden of shame.</p>
+                </div>
+                <div id="story-card-2" class="story-card bg-white p-6 rounded-lg border border-gray-200 cursor-pointer hover:border-[#A67B5B]">
+                    <h4 class="font-bold text-lg mb-2">The Turning Point</h4>
+                    <p class="text-sm text-gray-500">Click to learn about the choice to change and the first step of accountability.</p>
+                </div>
+                <div id="story-card-3" class="story-card bg-white p-6 rounded-lg border border-gray-200 cursor-pointer hover:border-[#A67B5B]">
+                    <h4 class="font-bold text-lg mb-2">Alternative Healing</h4>
+                    <p class="text-sm text-gray-500">Click to discover accessible practices for healing and self-discovery.</p>
+                </div>
+            </div>
+
+            <div id="story-content" class="mt-8 p-8 bg-white rounded-lg shadow-sm min-h-[100px] text-gray-700 leading-relaxed">
+                <p class="text-gray-400 italic">Select a story card above to learn more.</p>
+            </div>
+        </section>
+
+        <!-- Phase 2: Building Your Foundation -->
+        <section id="phase2" class="mb-20 md:mb-32 scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-sm font-semibold text-[#A67B5B] uppercase tracking-wider">Phase 2</span>
+                <h3 class="text-3xl md:text-4xl font-bold mt-2">Building Your Foundation</h3>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">This phase introduces the six fundamental anchors you need to build a stable foundation. True healing and growth start by addressing our most basic human needs with intention and care.</p>
+            </div>
+
+            <div class="lg:flex lg:gap-8 items-center">
+                <div class="lg:w-1/2 mb-8 lg:mb-0">
+                    <div class="chart-container">
+                        <canvas id="anchorsChart"></canvas>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <div id="anchor-content" class="p-8 bg-white rounded-lg shadow-sm min-h-[250px] leading-relaxed">
+                        <h4 id="anchor-title" class="text-2xl font-bold mb-4 text-[#332E2B]">The Six Anchors</h4>
+                        <p id="anchor-text" class="text-gray-700">Click on an anchor from the list to explore its meaning and importance on your journey. These six needs are the pillars that will support your new life.</p>
+                    </div>
+                </div>
+            </div>
+
+             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mt-12 text-center">
+                <div id="anchor-card-1" class="anchor-card bg-white p-4 rounded-lg shadow-sm cursor-pointer border-2 border-transparent">
+                    <div class="text-2xl mb-2">&#127968;</div>
+                    <h5 class="font-semibold">Safety & Stability</h5>
+                </div>
+                <div id="anchor-card-2" class="anchor-card bg-white p-4 rounded-lg shadow-sm cursor-pointer border-2 border-transparent">
+                    <div class="text-2xl mb-2">&#129309;</div>
+                    <h5 class="font-semibold">Connection</h5>
+                </div>
+                 <div id="anchor-card-3" class="anchor-card bg-white p-4 rounded-lg shadow-sm cursor-pointer border-2 border-transparent">
+                    <div class="text-2xl mb-2">&#129293;</div>
+                    <h5 class="font-semibold">Well-being</h5>
+                </div>
+                 <div id="anchor-card-4" class="anchor-card bg-white p-4 rounded-lg shadow-sm cursor-pointer border-2 border-transparent">
+                    <div class="text-2xl mb-2">&#127793;</div>
+                    <h5 class="font-semibold">Growth & Purpose</h5>
+                </div>
+                 <div id="anchor-card-5" class="anchor-card bg-white p-4 rounded-lg shadow-sm cursor-pointer border-2 border-transparent">
+                    <div class="text-2xl mb-2">&#128065;</div>
+                    <h5 class="font-semibold">Self-Awareness</h5>
+                </div>
+                 <div id="anchor-card-6" class="anchor-card bg-white p-4 rounded-lg shadow-sm cursor-pointer border-2 border-transparent">
+                    <div class="text-2xl mb-2">&#128273;</div>
+                    <h5 class="font-semibold">Agency & Control</h5>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 3: A Blueprint for a New Life -->
+        <section id="phase3" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-sm font-semibold text-[#A67B5B] uppercase tracking-wider">Phase 3</span>
+                <h3 class="text-3xl md:text-4xl font-bold mt-2">A Blueprint for a New Life</h3>
+                 <p class="mt-4 text-gray-600 max-w-2xl mx-auto">This final phase is about turning intention into action. It’s about using the foundation you've built to create a future that not only surpasses your past but is defined by purpose and resilience.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-6">
+                 <div class="bg-white p-8 rounded-lg shadow-sm">
+                     <h4 class="text-2xl font-bold mb-4">From Rock Bottom to a Six-Figure Life</h4>
+                     <p class="text-gray-700 leading-relaxed">For a long time, I didn't think I could ever get back to where I was before. But through consistent effort, discipline, and a focus on my own well-being, I did more than that—I surpassed it. I built a career as a creative producer and consultant, and I’m now making six figures. This is not about a financial number; it's a testament to the fact that you can rebuild your life and exceed your own expectations.</p>
+                     <p class="text-gray-700 mt-4 leading-relaxed">The key was simple: I put action into place. I stopped dwelling on the past and started building new habits. I created a vision for my life and worked on it every single day. The discipline I built in my creative life, in my non-profit work, and in my personal routines allowed me to move from a place of shame to a place of purpose.</p>
+                </div>
+                 <div class="bg-white p-8 rounded-lg shadow-sm">
+                     <h4 class="text-2xl font-bold mb-4">Legacy: Beyond the Mistake</h4>
+                     <p class="text-gray-700 leading-relaxed">Your story is not over. The road to redemption isn't about erasing your past; it's about learning from it. My journey taught me that my greatest mistake also gave me my greatest strength: empathy. It gave me the lived experience to build the Black Men's Therapy Fund and to be a resource for others who feel just like I did.</p>
+                     <p class="text-gray-700 mt-4 leading-relaxed">Your legacy is not defined by your worst day but by what you do in the days that follow. Hold onto hope. Put in the work. Build the discipline. And know that no matter how far you've fallen, there's always space to get back up again, stronger than ever.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-20 md:mt-32">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-600">
+            <p>"No matter how far you've fallen, there's always space to get back up again, stronger than ever."</p>
+            <p class="text-sm mt-2">&copy; 2025 The Redemption Arc. Inspired by the journey of Jabari Morgan.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Phase 1: Story content
+            const storyData = {
+                'story-card-1': {
+                    title: "My Story: Navigating the System",
+                    content: "My journey to redemption began with a probation term that followed a series of charges. For three years, I was navigating the criminal justice system, and it felt like my life was on hold. The world had branded me, and I internalized that shame. It's a heavy burden, and it can make you feel hopeless and invisible."
+                },
+                'story-card-2': {
+                    title: "The Turning Point",
+                    content: "I realized I had a choice: let this define me or use it as a turning point. I had to face the reality of my situation with honesty. My first step was acknowledging that the path I was on was not the one I wanted to be on. It was a painful, but necessary, process of accountability."
+                },
+                'story-card-3': {
+                    title: "Alternative Paths to Healing",
+                    content: "During this time, I didn't have access to therapy or traditional healing resources. The financial burden was too great. So, I discovered alternative approaches. I leaned into practices like **Mindfulness in Nature**, **Journaling for Self-Discovery**, and **Creative Expression** through my photography. These accessible, free practices helped me process my story and find a sense of purpose."
+                }
+            };
+
+            const storyContentDiv = document.getElementById('story-content');
+            const storyCards = document.querySelectorAll('.story-card');
+            let activeStoryCard = null;
+
+            storyCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const data = storyData[card.id];
+                    storyContentDiv.innerHTML = `<h4 class="text-xl font-bold mb-3">${data.title}</h4><p>${data.content}</p>`;
+
+                    if (activeStoryCard) {
+                        activeStoryCard.classList.remove('bg-[#A67B5B]', 'text-white');
+                        activeStoryCard.classList.add('bg-white');
+                    }
+                    card.classList.add('bg-[#A67B5B]', 'text-white');
+                    card.classList.remove('bg-white');
+                    activeStoryCard = card;
+                });
+            });
+
+            // Phase 2: Anchors Chart and Content
+            const anchorData = {
+                'anchor-card-1': {
+                    title: "Safety & Stability",
+                    content: "Having a safe place to live and consistent access to food are non-negotiable. Without this, your mind is in survival mode, and it's impossible to focus on anything else."
+                },
+                'anchor-card-2': {
+                    title: "Connection",
+                    content: "You cannot do this alone. Seek out a community of care and a support system of people who see you for who you are, not for your past."
+                },
+                'anchor-card-3': {
+                    title: "Physical & Emotional Well-being",
+                    content: "Pay attention to your health, your environment, and the routines that make you feel grounded. This includes sleep, nutrition, and mindful movement."
+                },
+                'anchor-card-4': {
+                    title: "Growth & Purpose",
+                    content: "Find a hobby, a project, or a creative outlet that gives you a reason to get out of bed in the morning. Purpose is a powerful motivator."
+                },
+                'anchor-card-5': {
+                    title: "Self-Awareness",
+                    content: "Use tools like journaling and meditation to understand your thoughts and emotions without judgment. Awareness is the first step to change."
+                },
+                'anchor-card-6': {
+                    title: "Agency & Control",
+                    content: "Believe in your ability to make intentional choices that serve you, and know that you are in control of your own comeback story. Every small choice matters."
+                }
+            };
+
+            const anchorTitle = document.getElementById('anchor-title');
+            const anchorText = document.getElementById('anchor-text');
+            const anchorCards = document.querySelectorAll('.anchor-card');
+            let activeAnchorCard = null;
+
+            anchorCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const data = anchorData[card.id];
+                    anchorTitle.textContent = data.title;
+                    anchorText.textContent = data.content;
+
+                    if (activeAnchorCard) {
+                        activeAnchorCard.classList.remove('border-[#A67B5B]');
+                        activeAnchorCard.classList.add('border-transparent');
+                    }
+                    card.classList.add('border-[#A67B5B]');
+                    card.classList.remove('border-transparent');
+                    activeAnchorCard = card;
+                });
+            });
+
+            const ctx = document.getElementById('anchorsChart').getContext('2d');
+            const anchorsChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Safety & Stability', 'Connection', 'Well-being', 'Growth & Purpose', 'Self-Awareness', 'Agency & Control'],
+                    datasets: [{
+                        label: 'Foundation Balance',
+                        data: [8, 7, 9, 7, 8, 9],
+                        backgroundColor: 'rgba(166, 123, 91, 0.2)',
+                        borderColor: 'rgba(166, 123, 91, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(166, 123, 91, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(166, 123, 91, 1)'
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: '#EAE6E2'
+                            },
+                            grid: {
+                                color: '#EAE6E2'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 12,
+                                    weight: 'bold'
+                                },
+                                color: '#332E2B',
+                                backdropPadding: 4
+                            },
+                            ticks: {
+                                beginAtZero: true,
+                                max: 10,
+                                min: 0,
+                                stepSize: 2,
+                                backdropColor: 'rgba(253, 251, 248, 0.75)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                             enabled: true,
+                             callbacks: {
+                                 label: function(context) {
+                                     let label = context.dataset.label || '';
+                                     if (label) {
+                                         label += ': ';
+                                     }
+                                     if (context.parsed.r !== null) {
+                                         label += context.parsed.r;
+                                     }
+                                     return ` Importance: ${context.parsed.r}/10`;
+                                 }
+                             }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
